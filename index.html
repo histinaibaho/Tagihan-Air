@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tagihan Air</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="img-removebg-preview.png">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-blue-700 min-h-screen flex items-center justify-center p-6">
+
+  <div class="bg-blue-500 shadow-2xl rounded-2xl p-8 w-full max-w-lg border-t-8 border-blue-300 text-white">
+
+    <!-- Logo -->
+    <div class="flex justify-center mb-6">
+      <img src="img-removebg-preview.png" 
+           alt="Logo Jasa Tirta I" 
+           class="w-28 h-28 object-contain drop-shadow-xl">
+    </div>
+
+    <h2 class="text-3xl font-extrabold text-center mb-6 tracking-wide">
+      Tagihan Air
+    </h2>
+
+    <!-- Form -->
+    <div class="space-y-4">
+
+      <!-- Nama Pelanggan -->
+      <div>
+        <label class="block mb-1 font-semibold">Nama Pelanggan</label>
+        <input id="namaPelanggan" type="text" 
+               class="w-full p-3 rounded-xl bg-blue-200 text-blue-900 placeholder-blue-700 focus:ring-4 focus:ring-blue-300">
+      </div>
+
+      <!-- Layanan -->
+      <div>
+        <label class="block mb-1 font-semibold">Jenis Layanan</label>
+        <select id="jenisLayanan"
+                class="w-full p-3 rounded-xl bg-blue-200 text-blue-900 focus:ring-4 focus:ring-blue-300">
+          <option value="pdam">PDAM – Rp 10.000 / m³</option>
+          <option value="plta">PLTA – Rp 27.000 / kWh</option>
+        </select>
+      </div>
+
+      <!-- Pemakaian -->
+      <div>
+        <label class="block mb-1 font-semibold">Pemakaian (m³ / kWh)</label>
+        <input id="debitAir" type="number" min="0"
+               class="w-full p-3 rounded-xl bg-blue-200 text-blue-900 placeholder-blue-700 focus:ring-4 focus:ring-blue-300">
+      </div>
+
+      <!-- Total -->
+      <div>
+        <label class="block mb-1 font-semibold">Total Pembayaran (Rp)</label>
+        <input id="totalPembayaran" type="text" disabled
+               class="w-full p-3 rounded-xl bg-blue-300 text-blue-900 font-bold">
+      </div>
+
+      <!-- Tombol Simpan -->
+      <button id="simpanBtn"
+              class="w-full bg-blue-900 hover:bg-blue-800 text-white p-3 rounded-xl font-bold shadow-lg transition">
+        Simpan ke Google Sheet
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Script Perhitungan -->
+  <script>
+    const debitInput = document.getElementById("debitAir");
+    const layananSelect = document.getElementById("jenisLayanan");
+    const totalPembayaranInput = document.getElementById("totalPembayaran");
+
+    function hitungTagihan() {
+      const debit = parseFloat(debitInput.value) || 0;
+      const layanan = layananSelect.value;
+
+      let tarif = 0;
+      if (layanan === "pdam") tarif = 10000;
+      if (layanan === "plta") tarif = 27000;
+
+      const total = debit * tarif;
+      totalPembayaranInput.value = total.toLocaleString("id-ID");
+    }
+
+    debitInput.addEventListener("input", hitungTagihan);
+    layananSelect.addEventListener("change", hitungTagihan);
+  </script>
+
+</body>
+</html>
